@@ -1,7 +1,19 @@
+# Herramientas de cada quien (no subir sus archivos propios)
+.preview/
+.bob/
+
+# Entorno de Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Datos que los cuadernos descargan o generan solos
+Proyecto_Razas/data/
+Otros/Proyecto_Semillas/data/
+
+# Archivos auxiliares de LaTeX
 *.aux
 *.log
 *.out
 *.toc
-.preview/
-.bob/
-.venv/

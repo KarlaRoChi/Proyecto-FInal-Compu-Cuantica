@@ -1,5 +1,5 @@
 // Generates Presentacion_Preentrega.pptx (pre-delivery talk, 23 Nov 2026).
-// Usage: node generar_presentacion.js <path to pptx skill apply_theme.js>
+// Usage: node generar_preentrega.js <path to pptx skill apply_theme.js>
 // Requires: pptxgenjs, react, react-dom, react-icons, sharp (npm).
 const path = require("path");
 const pptxgen = require("pptxgenjs");
@@ -10,7 +10,7 @@ const fa = require("react-icons/fa6");
 
 const APPLY_THEME = process.argv[2];
 const A = (f) => path.join(__dirname, "assets", f);
-const OUT = path.join(__dirname, "Presentacion_Preentrega.pptx");
+const OUT = path.join(__dirname, "..", "Presentacion_Preentrega.pptx");
 
 const THEME = {
   name: "Razas QML",

@@ -42,11 +42,11 @@ el cuello de botella es comprimir la entrada a 4 componentes. Más detalles en e
 .
 ├── Proyecto_Final_Semillas_QML.ipynb   # Cuaderno con todo el código y resultados
 ├── metodologia.tex / metodologia.pdf   # Documento de metodología (LaTeX)
-├── Presentaciones_Proyecto.pdf         # Presentación
-├── ProyectosCC.pdf                     # Enunciado / lineamientos del proyecto
 ├── figures/                            # Figuras generadas por el cuaderno
-└── data/                               # Dataset Dry Bean (UCI)
+└── data/                               # Dataset Dry Bean (UCI); el cuaderno lo descarga solo (no se versiona)
 ```
+
+Los lineamientos del proyecto están en [`Documentos_Curso/`](../../Documentos_Curso/).
 
 ## Reproducibilidad
 
