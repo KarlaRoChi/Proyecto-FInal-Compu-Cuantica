@@ -1,5 +1,6 @@
 {"maquina": "ibm_marrakesh", "fotos": 148, "shots": 1024, "aciertos_hw": 111, "segundos_de_maquina": 166,
- "acc_exacto": 0.791, "acc_shots": 0.775, "acc_ruido": 0.736, "acc_hw": 0.750,
- "esp_exacto": 0.966, "esp_hw": 0.959, "gato_exacto": 0.708, "gato_hw": 0.708, "perro_exacto": 0.860, "perro_hw": 0.810,
+ "acc_exacto": 0.791, "acc_shots": 0.775, "acc_ruido": 0.736, "acc_hw": 0.75,
+ "esp_exacto": 0.966, "esp_hw": 0.959, "gato_exacto": 0.708, "gato_hw": 0.708, "perro_exacto": 0.86, "perro_hw": 0.81,
  "cnot_gato": 36, "cnot_perro": 45, "cz_gato": 87, "cz_perro": 129,
- "dvt_gato_hw": 0.132, "dvt_perro_hw": 0.188, "error_estandar": 0.036, "p_signos": 0.26}
+ "dvt_gato_hw": 0.132, "dvt_perro_hw": 0.188, "error_estandar": 0.036, "p_signos": 0.26,
+ "acc_mit": 0.716, "aciertos_mit": 106, "segundos_mit": 185, "p_mit": 0.47}

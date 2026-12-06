@@ -1,0 +1,4 @@
+{"pre": 0.738, "pre_v": 0.753, "nuevo": 0.793, "nuevo_v": 0.82,
+ "plano19": 0.783, "plano19_v": 0.797,
+ "z_con_cnot": 0.735, "z_sin_cnot": 0.762,
+ "lr_plana": 0.826, "lr_plana_mejor": 0.854, "lr_jer": 0.861, "lr_jer_mejor": 0.875}

@@ -11,6 +11,7 @@ DIR = os.path.dirname(os.path.abspath(__file__)).replace("\\", "/") + "/"
 N = json.load(open(DIR + "numeros_anexo_c.json", encoding="utf-8"))   # números del Anexo C
 D = json.load(open(DIR + "numeros_anexo_d.json", encoding="utf-8"))   # números del Anexo D
 E = json.load(open(DIR + "numeros_anexo_e.json", encoding="utf-8"))   # números del Anexo E (máquina real de IBM)
+F = json.load(open(DIR + "numeros_anexo_f.json", encoding="utf-8"))   # números del Anexo F (comprobaciones)
 RESPALDO = (13, 14, 15, 16)   # diapositivas de la pre-entrega que pasan al final, detrás de "¡Gracias!" (numeración de la pre-entrega)
 SALIDA = os.path.dirname(DIR.rstrip("/")) + "/"                       # la carpeta Presentacion
 prs = Presentation(SALIDA + "Presentacion_Preentrega.pptx")
@@ -250,7 +251,9 @@ s = diapositiva("Modelo final: la jerárquica clásica sigue arriba",
                 "Prueba, tres semillas. Jerárquico nuevo: especie con 1 qubit, razas sin re-subida con L = 9 y fotos de entrenamiento volteadas. 234 parámetros, contra 231 del de la pre-entrega. "
                 f"De la mejora, {(N['t_j1'] - N['t_j0']) * 100:.1f} puntos vienen de la arquitectura y {(N['t_j2'] - N['t_j1']) * 100:.1f} de las fotos volteadas (el de la pre-entrega nunca se entrenó con ellas). "
                 "Con las mismas reglas, la regresión logística también se entrena con las fotos volteadas. El par natural del QNN jerárquico es la regresión logística jerárquica, que usa las mismas variables por etapa: esa sigue arriba. "
-                f"Con el circuito nuevo la jerarquía pesa menos que en la pre-entrega: un plano sin re-subida de {N['plano19_par']} parámetros llega a {N['t_plano19']:.3f}, contra {N['t_j1']:.3f} del jerárquico sin fotos volteadas.")
+                f"Con el circuito nuevo la jerarquía pesa menos que en la pre-entrega: un plano sin re-subida de {N['plano19_par']} parámetros llega a {N['t_plano19']:.3f}, contra {N['t_j1']:.3f} del jerárquico sin fotos volteadas; con fotos volteadas, {F['plano19_v']:.3f} contra {F['nuevo_v']:.3f} (Anexo F). "
+                f"También en el Anexo F: el circuito de la pre-entrega con fotos volteadas da {F['pre_v']:.3f}, así que de la mejora al menos 5.5 puntos son del circuito; "
+                f"y si cada clásico elige su propia reducción, la logística plana sube a {F['lr_plana_mejor']:.3f} y la jerárquica a {F['lr_jer_mejor']:.3f}.")
 cats = ["QNN jerárquico (pre-entrega) · 231", "QNN jerárquico nuevo · 234", "QNN nuevo + volteadas · 234",
         f"Regresión logística + volteadas · {N['lr_plana_aug_par']}", f"Reg. logística jerárquica + volteadas · {N['lr_jer_aug_par']}"]
 grafica_barras(s, 0.6, 1.45, 6.6, 5.3, cats, [("F1", [N["t_j0"], N["t_j1"], N["t_j2"], N["t_lr_aug"], N["t_lrj_aug"]])],
@@ -264,10 +267,11 @@ s = diapositiva(f"En una computadora cuántica real: {E['acc_hw']:.0%} de aciert
                 f"Anexo E. Mandamos el modelo final, sin volver a entrenarlo, a {E['maquina']} (IBM, procesador Heron r2 de 156 qubits): {E['fotos']} fotos de prueba, 4 por raza, elegidas con semilla fija, y {E['shots']} shots por circuito, sin mitigación de errores. "
                 f"Las cuatro barras son las mismas fotos. Acierta {E['aciertos_hw']} de {E['fotos']}; con ese tamaño de muestra el error estándar es de ±{E['error_estandar'] * 100:.1f} puntos y la diferencia con el simulador no es concluyente (prueba de signos, p = {E['p_signos']}). "
                 f"La especie, con un qubit, casi no cambia ({E['esp_hw']:.3f} contra {E['esp_exacto']:.3f}); las razas de perro bajan de {E['perro_exacto']:.2f} a {E['perro_hw']:.2f} y las de gato quedan igual. "
-                f"El trabajo usó {E['segundos_de_maquina']} segundos de máquina. Los pesos enviados son un reentrenamiento del modelo final (0.814 de F1 en toda la prueba).")
-grafica_barras(s, 0.6, 1.45, 6.6, 5.3, ["Simulador exacto", f"Sin ruido, {E['shots']} shots", "Ruido simulado (ibm_fez)", f"Máquina real ({E['maquina']})"],
-               [("Exactitud", [E["acc_exacto"], E["acc_shots"], E["acc_ruido"], E["acc_hw"]])],
-               f"Exactitud en las mismas {E['fotos']} fotos de prueba", colores_punto=[GRIS, GRIS, "B8A6D9", MORADO])
+                f"El trabajo usó {E['segundos_de_maquina']} segundos de máquina. Los pesos enviados son un reentrenamiento del modelo final (0.814 de F1 en toda la prueba). "
+                f"Repetimos el trabajo con mitigación de errores (desacoplamiento dinámico y twirling) en los mismos qubits: {E['aciertos_mit']} de {E['fotos']}, {E['acc_mit']:.1%}. No ayudó; la diferencia con la corrida sin mitigación no es concluyente (p = {E['p_mit']}).")
+grafica_barras(s, 0.6, 1.45, 6.6, 5.3, ["Simulador exacto", f"Sin ruido, {E['shots']} shots", "Ruido simulado (ibm_fez)", f"Máquina real ({E['maquina']})", "Máquina real, con mitigación"],
+               [("Exactitud", [E["acc_exacto"], E["acc_shots"], E["acc_ruido"], E["acc_hw"], E["acc_mit"]])],
+               f"Exactitud en las mismas {E['fotos']} fotos de prueba", colores_punto=[GRIS, GRIS, "B8A6D9", MORADO, CORAL])
 tarjeta_dato(s, 7.55, 1.45, 5.18, 1.6, f"{E['aciertos_hw']} de {E['fotos']}", f"fotos con la raza correcta en {E['maquina']}; el simulador exacto acierta {E['acc_exacto']:.1%} en las mismas fotos", MORADO)
 tarjeta_dato(s, 7.55, 3.3, 5.18, 1.6, f"{E['cz_gato']} y {E['cz_perro']} CZ", f"el anillo de {E['cnot_gato']} y {E['cnot_perro']} CNOT no cabe en la red de la máquina: el compilador agrega intercambios", CORAL)
 tarjeta_dato(s, 7.55, 5.15, 5.18, 1.6, f"±{E['error_estandar'] * 100:.1f} pts", f"error estándar con {E['fotos']} fotos: la caída es la que predijo la simulación con ruido, pero no es concluyente", AZUL)
@@ -277,8 +281,8 @@ s18 = S[17]
 titulo(s18, "Conclusiones: ¿por qué cuántico?")
 lineas_si = [f"Un circuito jerárquico (1 + 4 + 5 qubits) identifica 37 razas: {N['t_j2']:.2f} de F1 (azar: 0.03). En una máquina real de IBM acierta {E['acc_hw']:.0%} de {E['fotos']} fotos, contra {E['acc_exacto']:.0%} del simulador en las mismas fotos.",
              "Lo que lo mejoró fue la arquitectura: un qubit para la especie y capas entrenables en lugar de re-subir el dato.",
-             "Para leer 37 razas en los estados base, las compuertas de dos qubits son indispensables: sin ellas el circuito no clasifica."]
-lineas_no = ["No hay ventaja cuántica, ni con un kernel cuántico ni con pocos datos.",
+             f"Las compuertas de dos qubits son indispensables para leer las razas en los estados base, pero no en general: leyendo valores esperados de Z, el circuito sin CNOT rinde más ({F['z_sin_cnot']:.3f} contra {F['z_con_cnot']:.3f})."]
+lineas_no = [f"No hay ventaja cuántica, ni con un kernel cuántico ni con pocos datos: el mejor clásico comparable saca {F['lr_jer_mejor']:.3f}.",
              "6 qubits se simulan sin esfuerzo en una laptop; la máquina real no da nada que el simulador no dé.",
              "La ResNet y el LDA hacen buena parte del trabajo antes del circuito."]
 for idx, lineas in ((5, lineas_si), (10, lineas_no)):
@@ -290,17 +294,17 @@ for idx, lineas in ((5, lineas_si), (10, lineas_no)):
             for r in p.runs[1:]: r._r.getparent().remove(r._r)
 s19 = S[18]
 titulo(s19, "Lo que planeamos en la pre-entrega, y qué pasó")
-estado = [("Ruido", f"hecho en una máquina real (Anexo E): {E['acc_hw']:.0%} de aciertos contra {E['acc_exacto']:.0%} del simulador; falta mitigación de errores."),
-          ("Solidez", "aislamos la re-subida a igual número de parámetros (Anexo C); falta validación cruzada."),
-          ("Lectura", f"un qubit basta para la especie; con el circuito nuevo la jerarquía ya solo aporta 1 punto ({N['t_j1']:.3f} contra {N['t_plano19']:.3f})."),
+estado = [("Ruido", f"hecho en una máquina real (Anexo E): {E['acc_hw']:.0%} de aciertos contra {E['acc_exacto']:.0%} del simulador; la mitigación de errores no ayudó ({E['acc_mit']:.0%})."),
+          ("Solidez", "aislamos la re-subida a igual número de parámetros (Anexo C) y revisamos cuatro conclusiones (Anexo F); falta validación cruzada."),
+          ("Lectura", f"un qubit basta para la especie; con el circuito nuevo la jerarquía aporta entre 1 y 2 puntos ({F['nuevo_v']:.3f} contra {F['plano19_v']:.3f} con fotos volteadas)."),
           ("Ángulos", "pendiente: no revisamos el escalado de ángulos con LDA regularizado."),
-          ("Entrega", "cuaderno ejecutado, cinco anexos y estas diapositivas.")]
+          ("Entrega", "cuaderno ejecutado, seis anexos y estas diapositivas.")]
 filas19 = [sh for sh in s19.shapes if sh.name.startswith("Text") and sh.has_text_frame and ":" in sh.text_frame.text]
 assert len(filas19) == len(estado)
 for sh, (et, tx) in zip(filas19, estado):
     pon_texto(sh, [(et + ": ", True), (tx, False)])
 s19.notes_slide.notes_text_frame.text = ("De lo que dejamos pendiente en la pre-entrega, el ruido ya está medido en una máquina real y la re-subida ya está aislada. "
-                                         "Siguen pendientes la validación cruzada, el escalado de ángulos y la mitigación de errores en la máquina.")
+                                         "La mitigación de errores se probó una vez y no ayudó. Siguen pendientes la validación cruzada y el escalado de ángulos.")
 
 # referencias de la última diapositiva
 ult = S[19]
