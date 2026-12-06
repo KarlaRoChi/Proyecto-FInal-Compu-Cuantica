@@ -275,11 +275,11 @@ tarjeta_dato(s, 7.55, 5.15, 5.18, 1.6, f"±{E['error_estandar'] * 100:.1f} pts",
 # ---------------------------------------------------------------- 9) reflexiones (se actualiza la 18) y lo que falta (la 19)
 s18 = S[17]
 titulo(s18, "Conclusiones: ¿por qué cuántico?")
-lineas_si = [f"Un circuito jerárquico (1 + 4 + 5 qubits) identifica 37 razas: {N['t_j2']:.2f} de F1 en el simulador (azar: 0.03) y {E['acc_hw']:.0%} de aciertos en una máquina real de IBM.",
+lineas_si = [f"Un circuito jerárquico (1 + 4 + 5 qubits) identifica 37 razas: {N['t_j2']:.2f} de F1 (azar: 0.03). En una máquina real de IBM acierta {E['acc_hw']:.0%} de {E['fotos']} fotos, contra {E['acc_exacto']:.0%} del simulador en las mismas fotos.",
              "Lo que lo mejoró fue la arquitectura: un qubit para la especie y capas entrenables en lugar de re-subir el dato.",
              "Para leer 37 razas en los estados base, las compuertas de dos qubits son indispensables: sin ellas el circuito no clasifica."]
 lineas_no = ["No hay ventaja cuántica, ni con un kernel cuántico ni con pocos datos.",
-             f"6 qubits se simulan sin esfuerzo en una laptop; la máquina real no da nada que el simulador no dé ({E['acc_hw']:.0%} contra {E['acc_exacto']:.0%} en las mismas fotos).",
+             "6 qubits se simulan sin esfuerzo en una laptop; la máquina real no da nada que el simulador no dé.",
              "La ResNet y el LDA hacen buena parte del trabajo antes del circuito."]
 for idx, lineas in ((5, lineas_si), (10, lineas_no)):
     tfr = s18.shapes[idx].text_frame
