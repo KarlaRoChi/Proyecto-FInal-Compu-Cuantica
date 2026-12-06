@@ -1,0 +1,134 @@
+[
+ {
+  "modelo": "Plano sin re-subida L=19 + volteadas",
+  "semilla": 0,
+  "parámetros": 241,
+  "seg": 1001.775851726532,
+  "val_F1": 0.799271574811063,
+  "accuracy": 0.8004905968928864,
+  "top-5": 0.9869174161896974,
+  "F1 macro": 0.7988791330524398,
+  "acc. especie": 0.9978195693649495
+ },
+ {
+  "modelo": "Plano sin re-subida L=19 + volteadas",
+  "semilla": 1,
+  "parámetros": 241,
+  "seg": 1001.2427699565887,
+  "val_F1": 0.7849131370427833,
+  "accuracy": 0.7964022894521668,
+  "top-5": 0.9841918778958845,
+  "F1 macro": 0.7943807536021871,
+  "acc. especie": 0.99373126192423
+ },
+ {
+  "modelo": "Plano sin re-subida L=19 + volteadas",
+  "semilla": 2,
+  "parámetros": 241,
+  "seg": 999.7111854553223,
+  "val_F1": 0.7823717753413011,
+  "accuracy": 0.7994003815753611,
+  "top-5": 0.9803761242845462,
+  "F1 macro": 0.7989806363257389,
+  "acc. especie": 0.9956391387298992
+ },
+ {
+  "modelo": "Jerárquico de la pre-entrega + volteadas",
+  "semilla": 0,
+  "parámetros": 231,
+  "seg": 476.3251395225525,
+  "val_F1": 0.7931887781669396,
+  "accuracy": 0.76778413736713,
+  "top-5": 0.9512128645407468,
+  "F1 macro": 0.768357511358009,
+  "acc. especie": 0.9839193240665032
+ },
+ {
+  "modelo": "Jerárquico de la pre-entrega + volteadas",
+  "semilla": 1,
+  "parámetros": 231,
+  "seg": 474.8490037918091,
+  "val_F1": 0.7565659128445592,
+  "accuracy": 0.7519760152630145,
+  "top-5": 0.9514854183701281,
+  "F1 macro": 0.7528524567209517,
+  "acc. especie": 0.9839193240665032
+ },
+ {
+  "modelo": "Jerárquico de la pre-entrega + volteadas",
+  "semilla": 2,
+  "parámetros": 231,
+  "seg": 483.026335477829,
+  "val_F1": 0.7429203732378401,
+  "accuracy": 0.7397110929408558,
+  "top-5": 0.9438539111474517,
+  "F1 macro": 0.7385954590801084,
+  "acc. especie": 0.9817388934314527
+ },
+ {
+  "modelo": "Plano L=5, lectura <Z>, con CNOT",
+  "semilla": 0,
+  "parámetros": 379,
+  "seg": 247.7526671886444,
+  "val_F1": 0.7689323488135855,
+  "accuracy": 0.7418915235759063,
+  "top-5": 0.9711092940855819,
+  "F1 macro": 0.7383148327080689,
+  "acc. especie": 0.9850095393840284
+ },
+ {
+  "modelo": "Plano L=5, lectura <Z>, con CNOT",
+  "semilla": 1,
+  "parámetros": 379,
+  "seg": 248.74910140037537,
+  "val_F1": 0.7326361848191659,
+  "accuracy": 0.7388934314527119,
+  "top-5": 0.9626601253747615,
+  "F1 macro": 0.7340308313574879,
+  "acc. especie": 0.9814663396020714
+ },
+ {
+  "modelo": "Plano L=5, lectura <Z>, con CNOT",
+  "semilla": 2,
+  "parámetros": 379,
+  "seg": 249.03209471702576,
+  "val_F1": 0.7458098038623528,
+  "accuracy": 0.7361678931588989,
+  "top-5": 0.9604796947397111,
+  "F1 macro": 0.733448712714323,
+  "acc. especie": 0.9825565549195966
+ },
+ {
+  "modelo": "Plano L=5, lectura <Z>, sin CNOT",
+  "semilla": 0,
+  "parámetros": 379,
+  "seg": 216.99742126464844,
+  "val_F1": 0.7795087228559856,
+  "accuracy": 0.7631507222676479,
+  "top-5": 0.9754701553556827,
+  "F1 macro": 0.7598534590808104,
+  "acc. especie": 0.9899155083128918
+ },
+ {
+  "modelo": "Plano L=5, lectura <Z>, sin CNOT",
+  "semilla": 1,
+  "parámetros": 379,
+  "seg": 219.74907064437866,
+  "val_F1": 0.7600725013514588,
+  "accuracy": 0.7601526301444536,
+  "top-5": 0.9719269555737258,
+  "F1 macro": 0.7556228194863902,
+  "acc. especie": 0.9841918778958845
+ },
+ {
+  "modelo": "Plano L=5, lectura <Z>, sin CNOT",
+  "semilla": 2,
+  "parámetros": 379,
+  "seg": 215.9850742816925,
+  "val_F1": 0.7829695026163325,
+  "accuracy": 0.7748705369310439,
+  "top-5": 0.9768329245025893,
+  "F1 macro": 0.7717411122173639,
+  "acc. especie": 0.9855546470427909
+ }
+]
