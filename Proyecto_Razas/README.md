@@ -24,11 +24,13 @@ Qiskit:
 
 Llega a **0.820 ± 0.005** de F1 macro en prueba (el azar da 0.027): queda a la altura de la regresión logística
 plana (0.825 con las mismas fotos volteadas), que usa el doble de parámetros, pero 4 puntos debajo de la regresión
-logística jerárquica (0.862), que es su par clásico.
+logística jerárquica (0.862), que es su par clásico. Si cada modelo clásico elige su propia reducción, suben a
+0.854 y 0.875 (Anexo F).
 
 **También lo ejecutamos en una computadora cuántica real** (Anexo E). En `ibm_marrakesh`, un procesador de IBM de
 156 qubits, el modelo acertó la raza de 111 de 148 fotos de prueba (75.0 %), contra 79.1 % del simulador exacto en
-esas mismas fotos, sin mitigación de errores.
+esas mismas fotos, sin mitigación de errores. Con desacoplamiento dinámico y *twirling* acertó 106 (71.6 %): la
+mitigación no ayudó.
 
 **Cómo llegamos ahí.** El cuaderno principal construye primero el modelo de la **pre-entrega**: un circuito de 6
 qubits con *data re-uploading* (121 parámetros con `L = 5` capas) en dos arquitecturas, plana (37 razas en un
@@ -36,7 +38,8 @@ circuito) y jerárquica (especie → raza, 231 parámetros), comparadas contra m
 la profundidad, de la re-subida de datos, de la lectura del circuito y del número de *shots*. Después de la
 pre-entrega revisamos el circuito pieza por pieza (sección 13 y **Anexo C**) y buscamos una ventaja cuántica por
 las dos rutas que propone la literatura, un kernel cuántico y el régimen de pocos datos (**Anexo D**). Al final
-mandamos el modelo a una máquina real de IBM (**Anexo E**). Los anexos A y B justifican el tamaño de los vectores de
+mandamos el modelo a una máquina real de IBM (**Anexo E**) y comprobamos cuatro conclusiones con los experimentos
+que les faltaban (**Anexo F**). Los anexos A y B justifican el tamaño de los vectores de
 la ResNet y el número de variables.
 
 ## Pipeline
@@ -87,12 +90,14 @@ Con *shots* finitos: exacto 0.624, `S = 100` 0.427, `S = 500` 0.574, `S = 2000` 
 - **Ayuda más al circuito que al modelo clásico.** La regresión logística jerárquica sube de 0.822 a 0.849 frente a la plana; el QNN, 3.6 puntos frente al plano de tamaño parecido y 12 frente al plano de `L = 5`. Nuestra lectura: además de dar a cada etapa variables propias, la jerarquía alivia la lectura del circuito (37 clases en 64 estados base), igual que la lectura con ⟨Z⟩.
 - **A igual tamaño, el QNN supera a un MLP entrenado igual:** el jerárquico frente al de 4 neuronas (0.738 contra 0.640) y el plano frente al de 2 neuronas (0.615 contra 0.261, aunque ese MLP es muy inestable).
 - Sin re-subida de datos el F1 baja de 0.622 a 0.433, pero el circuito con re-subida y `L = 3`, con los mismos 73 parámetros, da lo mismo. En el Anexo C lo separamos a igual número de parámetros: **sin re-subida y con más capas entrenables el circuito rinde más** (0.675 contra 0.620 con 121 parámetros en validación), y eso es lo que usa el modelo final.
-- **Después de la pre-entrega** el jerárquico llega a 0.820 de F1 con 234 parámetros. De los 8.2 puntos que gana, 5.5 vienen de la arquitectura (0.793 sin fotos volteadas) y 2.7 de entrenar con las fotos volteadas. Queda a la altura de la regresión logística plana (481 parámetros), pero la jerárquica clásica sigue 4 puntos arriba (0.862). Con el circuito nuevo la jerarquía pesa menos que antes: un plano sin re-subida de 241 parámetros llega a 0.783, contra 0.793 del jerárquico sin fotos volteadas. Las compuertas (ejes de rotación, $R_ZR_YR_Z$, CZ, CRZ, CRY) cambian poco a igual número de parámetros; sin compuertas de dos qubits, la lectura por estados base no funciona (0.17).
+- **Después de la pre-entrega** el jerárquico llega a 0.820 de F1 con 234 parámetros. De los 8.2 puntos que gana, 5.5 vienen de la arquitectura (0.793 sin fotos volteadas) y 2.7 de entrenar con las fotos volteadas. Queda a la altura de la regresión logística plana (481 parámetros), pero la jerárquica clásica sigue 4 puntos arriba (0.862). Con el circuito nuevo la jerarquía pesa menos que antes: un plano sin re-subida de 241 parámetros llega a 0.783, contra 0.793 del jerárquico sin fotos volteadas, y a 0.797 contra 0.820 con ellas (Anexo F). Además, el circuito de la pre-entrega entrenado con fotos volteadas da 0.753: de la mejora, entre 5.5 y 6.7 puntos son del circuito. Las compuertas (ejes de rotación, $R_ZR_YR_Z$, CZ, CRZ, CRY) cambian poco a igual número de parámetros; sin compuertas de dos qubits, la lectura por estados base no funciona (0.17). No es una regla general: con lectura ⟨Z⟩ y matriz aprendida, el circuito sin CNOT rinde más que con CNOT (0.762 contra 0.735, Anexo F).
 - **Buscamos la ventaja y no apareció (Anexo D).** Un kernel cuántico de fidelidad con nuestra codificación empata con la regresión logística (0.822 – 0.824) y queda debajo del RBF (0.829); sin entrelazamiento efectivo el kernel es clásico y da lo mismo (0.824). Con 5 a 40 fotos por raza el QNN es el peor modelo y con 5 fotos tiene la brecha entrenamiento – prueba más grande (0.57).
 - **El límite del circuito está en el entrenamiento y la lectura, no en la codificación:** con la misma codificación que el QNN sin re-subida (0.667), la SVM con el kernel cuántico llega a 0.824.
 - Las ablaciones (salvo `L = 10`) usan una sola semilla; las diferencias pequeñas no son concluyentes.
 - Entrenar con la regla del desplazamiento de parámetros en hardware costaría ~1e9 *shots* por época con `S = 1000`.
-- **En una máquina real el modelo aguanta (Anexo E).** En `ibm_marrakesh` acierta 75.0 % de 148 fotos de prueba, contra 79.1 % del simulador exacto y 73.6 % de una simulación con ruido, con 1 024 *shots* por circuito. Con 148 fotos el error estándar es de ±3.6 puntos, así que la caída no se distingue con seguridad. El anillo de CNOT no cabe en la red de qubits de IBM: las 36 y 45 CNOT de los circuitos de razas se vuelven 87 y 129 CZ.
+- **En una máquina real el modelo aguanta (Anexo E).** En `ibm_marrakesh` acierta 75.0 % de 148 fotos de prueba, contra 79.1 % del simulador exacto y 73.6 % de una simulación con ruido, con 1 024 *shots* por circuito. Con 148 fotos el error estándar es de ±3.6 puntos, así que la caída no se distingue con seguridad. El anillo de CNOT no cabe en la red de qubits de IBM: las 36 y 45 CNOT de los circuitos de razas se vuelven 87 y 129 CZ. Repetido con mitigación de errores (desacoplamiento dinámico y *twirling*), acierta 71.6 %: no ayudó, y la diferencia entre las dos corridas no es concluyente.
+- **Contra el mejor clásico la brecha es de 5.5 puntos (Anexo F).** Los clásicos del cuaderno principal usan la reducción elegida para el circuito. Con la que les conviene a ellos (LDA con *shrinkage*, elegida con validación), la regresión logística plana sube a 0.854 y la jerárquica a 0.875.
+- **Las desviaciones del cuaderno principal y de los anexos A, C y D son poblacionales** (`ddof=0`); la muestral es 1.22 veces mayor (0.820 ± 0.006 en lugar de ± 0.005). Ninguna conclusión cambia.
 
 ## Estructura del repositorio
 
@@ -105,6 +110,8 @@ Con *shots* finitos: exacto 0.624, `S = 100` 0.427, `S = 500` 0.574, `S = 2000` 
 ├── Anexo_D_kernel_y_pocos_datos.ipynb # Anexo D: kernel cuántico y pocos datos (¿dónde podría ganar lo cuántico?)
 ├── Anexo_E_hardware_real_IBM.ipynb  # Anexo E: el modelo final en una computadora cuántica real de IBM
 ├── ibm/                             # Pesos enviados, identificadores de los trabajos y cuentas de la máquina (Anexo E)
+├── Anexo_F_comprobaciones.ipynb     # Anexo F: cuatro conclusiones puestas a prueba
+├── anexo_f_resultados.json          # Resultados de los 12 entrenamientos del Anexo F
 ├── README.md
 └── data/                            # Se genera solo (no se versiona)
     ├── oxford-iiit-pet/             # Fotos y anotaciones (descarga automática)
@@ -145,8 +152,20 @@ Con *shots* finitos: exacto 0.624, `S = 100` 0.427, `S = 500` 0.574, `S = 2000` 
   - **Costo de la conectividad:** 36 y 45 CNOT se vuelven 87 y 129 CZ. El ruido se nota en las frecuencias (distancia
     de variación total de 0.13 y 0.19 respecto al exacto), pero la raza con más cuentas casi no cambia.
   - **Especie:** con un qubit, 142 de 148 aciertos, uno menos que el simulador.
-  - **Tiempo de máquina:** 166 segundos para las 148 fotos. El cuaderno se puede volver a ejecutar sin cuenta de
+  - **Mitigación de errores:** con desacoplamiento dinámico y *twirling*, en los mismos qubits, 71.6 % (106 de 148). No
+    ayudó; frente a la corrida sin mitigación la diferencia no es concluyente ($p = 0.47$).
+  - **Tiempo de máquina:** 166 segundos para las 148 fotos (185 con mitigación). El cuaderno se puede volver a ejecutar sin cuenta de
     IBM: lee los pesos, los identificadores de los trabajos y las cuentas de la carpeta `ibm/`.
+- **Anexo F: comprobaciones de las conclusiones.** Cuatro afirmaciones del proyecto se apoyaban en comparaciones
+  incompletas; aquí está el experimento que faltaba en cada una (tres semillas, F1 en prueba):
+  - **Circuito o datos:** el jerárquico de la pre-entrega con fotos volteadas da 0.753. De los 8.2 puntos de mejora,
+    entre 5.5 y 6.7 son del circuito y entre 1.5 y 2.8 de las fotos volteadas.
+  - **Jerarquía:** el plano nuevo de 241 parámetros con fotos volteadas da 0.797, contra 0.820 del jerárquico. La
+    jerarquía aporta 1.0 puntos sin fotos volteadas y 2.3 con ellas (en la pre-entrega, casi 4).
+  - **Entrelazamiento:** con lectura ⟨Z⟩ y matriz aprendida, el circuito sin CNOT da 0.762 y con CNOT 0.735. El
+    entrelazamiento solo es indispensable para la lectura por estados base.
+  - **Clásicos con su propia reducción:** la regresión logística plana sube a 0.854 y la jerárquica a 0.875.
+  - También convierte las desviaciones del proyecto de poblacionales a muestrales.
 
 ## Reproducibilidad
 
@@ -156,8 +175,9 @@ Con *shots* finitos: exacto 0.624, `S = 100` 0.427, `S = 500` 0.574, `S = 2000` 
   El Anexo E necesita además `pip install qiskit-ibm-runtime qiskit-aer`.
 - Ejecutar el cuaderno completo. Si no encuentra `data/`, descarga el conjunto y extrae las características
   (se hace una sola vez; unos 5 minutos en CPU, más unos 2 para las fotos volteadas). El resto del cuaderno corre en
-  unos 25 minutos en CPU; el Anexo C, en unos 15 con 6 procesos en paralelo, el Anexo D en unos 25 y el Anexo E en
-  unos 3 (no vuelve a entrenar ni necesita cuenta de IBM).
+  unos 25 minutos en CPU; el Anexo C, en unos 15 con 6 procesos en paralelo, el Anexo D en unos 25 y los anexos E y F en
+  unos 3 cada uno (leen resultados guardados: el E no necesita cuenta de IBM y el F no vuelve a entrenar; si se borra
+  `anexo_f_resultados.json`, entrena de nuevo en unos 17 minutos).
 - La variable `MODO_RAPIDO` (al inicio del cuaderno) pone `True` para una corrida corta de prueba; el valor por
   defecto `False` reproduce los resultados de este documento.
 - Semillas fijas: partición con `SEED` y semillas 0, 1 y 2 para el QNN.
