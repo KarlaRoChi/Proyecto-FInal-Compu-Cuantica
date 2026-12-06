@@ -203,7 +203,7 @@ grafica_barras(s, 0.6, 1.45, 6.6, 5.3, ["73 parámetros", "121 parámetros", "14
                "F1 macro en validación, mismos parámetros", colores_serie=[GRIS, MORADO], leyenda=True)
 tarjeta_dato(s, 7.55, 1.45, 5.18, 1.6, f"{N['e1_base6']:.2f} → {N['e4_sin145']:.2f}", "circuito plano con 145 parámetros: sin re-subida y con más capas", MORADO)
 tarjeta_dato(s, 7.55, 3.3, 5.18, 1.6, f"{N['e4_fijas']:.2f}", "re-subida con las escalas α fijas: el peor caso; no es un tema de α", CORAL)
-tarjeta_dato(s, 7.55, 5.15, 5.18, 1.6, "la red", "con los mismos 12 vectores el circuito sube 11 puntos: el límite estaba en el circuito", AZUL)
+tarjeta_dato(s, 7.55, 5.15, 5.18, 1.6, "la red", f"con los mismos 12 vectores y 145 parámetros, el circuito sube {(N['e4_sin145'] - N['e1_base6']) * 100:.0f} puntos: el límite estaba en el circuito", AZUL)
 
 # ---------------------------------------------------------------- 6) kernel cuántico (Anexo D)
 s = diapositiva("¿Y un kernel cuántico? Empata, no gana",
@@ -228,24 +228,26 @@ tarjeta_dato(s, 7.55, 3.3, 5.18, 1.6, f"{D['brecha_qnn_5']:.2f}", "brecha entren
 tarjeta_dato(s, 7.55, 5.15, 5.18, 1.6, f"{D['cota_caro_5']:.2f}", "la cota teórica con 5 fotos por raza: mayor que 1, no promete nada", AZUL)
 
 # ---------------------------------------------------------------- 8) modelo final
-s = diapositiva("Modelo final: empata con la regresión logística",
-                "Prueba, tres semillas. Jerárquico nuevo: especie con 1 qubit, razas sin re-subida con L = 9 y fotos de entrenamiento volteadas. 234 parámetros, contra 231 del de la pre-entrega. Con las mismas reglas, la regresión logística también se entrena con las fotos volteadas.")
+s = diapositiva("Modelo final: la jerárquica clásica sigue arriba",
+                "Prueba, tres semillas. Jerárquico nuevo: especie con 1 qubit, razas sin re-subida con L = 9 y fotos de entrenamiento volteadas. 234 parámetros, contra 231 del de la pre-entrega. "
+                f"De la mejora, {(N['t_j1'] - N['t_j0']) * 100:.1f} puntos vienen de la arquitectura y {(N['t_j2'] - N['t_j1']) * 100:.1f} de las fotos volteadas (el de la pre-entrega nunca se entrenó con ellas). "
+                "Con las mismas reglas, la regresión logística también se entrena con las fotos volteadas. El par natural del QNN jerárquico es la regresión logística jerárquica, que usa las mismas variables por etapa: esa sigue arriba.")
 cats = ["QNN jerárquico (pre-entrega) · 231", "QNN jerárquico nuevo · 234", "QNN nuevo + volteadas · 234",
         f"Regresión logística + volteadas · {N['lr_plana_aug_par']}", f"Reg. logística jerárquica + volteadas · {N['lr_jer_aug_par']}"]
 grafica_barras(s, 0.6, 1.45, 6.6, 5.3, cats, [("F1", [N["t_j0"], N["t_j1"], N["t_j2"], N["t_lr_aug"], N["t_lrj_aug"]])],
                "F1 macro en prueba (parámetros)", colores_punto=[GRIS, MORADO, MORADO, AZUL, AZUL])
-tarjeta_dato(s, 7.55, 1.45, 5.18, 1.6, f"{N['t_j0']:.3f} → {N['t_j2']:.3f}", "F1 en prueba del jerárquico con el mismo número de parámetros", MORADO)
+tarjeta_dato(s, 7.55, 1.45, 5.18, 1.6, f"{N['t_j0']:.3f} → {N['t_j2']:.3f}", f"+{(N['t_j1'] - N['t_j0']) * 100:.1f} puntos por la arquitectura y +{(N['t_j2'] - N['t_j1']) * 100:.1f} por las fotos volteadas, con casi los mismos parámetros", MORADO)
 tarjeta_dato(s, 7.55, 3.3, 5.18, 1.6, f"{N['t_acc_j2']:.0%}", f"de las fotos, raza exacta; {N['t_top5_j2']:.0%} entre las 5 primeras sugerencias", CORAL)
-tarjeta_dato(s, 7.55, 5.15, 5.18, 1.6, "sin ventaja", "empata con la logística plana con la mitad de parámetros; la jerárquica clásica sigue arriba", AZUL)
+tarjeta_dato(s, 7.55, 5.15, 5.18, 1.6, "sin ventaja", f"cerca de la logística plana, pero la jerárquica, su par clásico, saca {N['t_lrj_aug']:.3f}: {(N['t_lrj_aug'] - N['t_j2']) * 100:.0f} puntos arriba", AZUL)
 
 # ---------------------------------------------------------------- 9) reflexiones (se actualiza la 18) y lo que falta (la 19)
 s18 = S[17]
 titulo(s18, "Conclusiones: ¿por qué cuántico?")
-lineas_si = [f"Un circuito de 5–6 qubits identifica 37 razas: {N['t_j2']:.2f} de F1 (azar: 0.03).",
+lineas_si = [f"Un circuito jerárquico (1 + 4 + 5 qubits) identifica 37 razas: {N['t_j2']:.2f} de F1 (azar: 0.03).",
              "Lo que lo mejoró fue la arquitectura: un qubit para la especie y capas entrenables en lugar de re-subir el dato.",
-             "El entrelazamiento hace trabajo real: sin él, el circuito no clasifica."]
+             "Para leer 37 razas en los estados base, las compuertas de dos qubits son indispensables: sin ellas el circuito no clasifica."]
 lineas_no = ["No hay ventaja cuántica, ni con un kernel cuántico ni con pocos datos.",
-             "6 qubits se simulan sin esfuerzo; en hardware haría falta ~2 000 shots por foto.",
+             f"6 qubits se simulan sin esfuerzo; en hardware, el kernel con 1 000 shots por circuito baja a {D['shots_1000']:.3f}.",
              "La ResNet y el LDA hacen buena parte del trabajo antes del circuito."]
 for idx, lineas in ((5, lineas_si), (10, lineas_no)):
     tfr = s18.shapes[idx].text_frame
