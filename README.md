@@ -31,16 +31,19 @@ mismos parámetros, gastados en capas entrenables) y se entrena también con las
 | SVM con kernel RBF clásico (Anexo D) | – | 0.829 |
 
 El circuito resuelve el problema mucho mejor que el azar (0.027), supera a un MLP del mismo tamaño entrenado igual
-y empata con la regresión logística plana con la mitad de parámetros. No hay ventaja cuántica: la regresión
-logística jerárquica sigue arriba. En el Anexo D la buscamos por las dos rutas que propone la literatura: un kernel
+y queda a la altura de la regresión logística plana con la mitad de parámetros. No hay ventaja cuántica: la regresión
+logística jerárquica, que es su par clásico, sigue 4 puntos arriba. En el Anexo D la buscamos por las dos rutas que propone la literatura: un kernel
 cuántico empata con los clásicos simples (y sin entrelazamiento da lo mismo), y con pocas fotos por raza el circuito
 no generaliza mejor, sino peor.
+
+Por último, ejecutamos el modelo final en una **computadora cuántica real de IBM** (`ibm_marrakesh`, Anexo E):
+acertó la raza de 111 de 148 fotos de prueba (75.0 %), contra 79.1 % del simulador exacto en esas mismas fotos.
 
 ## Contenido del repositorio
 
 | Carpeta | Qué contiene |
 |---|---|
-| [`Proyecto_Razas/`](Proyecto_Razas/) | **Proyecto principal**: cuaderno ejecutado con todo el código y los resultados, cuatro anexos (por qué 2 048 características, por qué 12 variables, las mejoras al circuito después de la pre-entrega y la búsqueda de una ventaja cuántica) y su [README](Proyecto_Razas/README.md) detallado. |
+| [`Proyecto_Razas/`](Proyecto_Razas/) | **Proyecto principal**: cuaderno ejecutado con todo el código y los resultados, cinco anexos (por qué 2 048 características, por qué 12 variables, las mejoras al circuito después de la pre-entrega, la búsqueda de una ventaja cuántica y la ejecución en una computadora cuántica real de IBM) y su [README](Proyecto_Razas/README.md) detallado. |
 | [`Presentacion/`](Presentacion/) | Diapositivas de la entrega final y de la pre-entrega (`.pptx` y `.pdf`). |
 | [`Propuestas/`](Propuestas/) | Propuesta A (razas, la elegida), propuesta B (desenlaces en un refugio) y la propuesta anterior de perros contra gatos. |
 | [`Documentos_Curso/`](Documentos_Curso/) | Lineamientos del proyecto y de las presentaciones. |
@@ -54,5 +57,7 @@ no generaliza mejor, sino peor.
    características de la ResNet-50 en `Proyecto_Razas/data/` (no se versiona).
 3. Opcional: ejecutar `Proyecto_Razas/Anexo_C_mejoras_al_circuito.ipynb` (unos 15 minutos en CPU con 6 procesos) y
    `Proyecto_Razas/Anexo_D_kernel_y_pocos_datos.ipynb` (unos 25 minutos).
+4. Opcional: ejecutar `Proyecto_Razas/Anexo_E_hardware_real_IBM.ipynb` (unos 3 minutos; necesita `qiskit-ibm-runtime` y
+   `qiskit-aer`). No hace falta cuenta de IBM: usa las cuentas de la máquina guardadas en `Proyecto_Razas/ibm/`.
 
 Fotos: Oxford-IIIT Pet (Parkhi et al., 2012), licencia CC BY-SA 4.0.
