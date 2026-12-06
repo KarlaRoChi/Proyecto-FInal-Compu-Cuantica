@@ -4,4 +4,5 @@
  "e4_con73": 0.420, "e4_sin73": 0.459, "e4_sin121": 0.675, "e4_sin145": 0.731, "e4_fijas": 0.522,
  "e5_gato9": 0.834, "e5_perro9": 0.805,
  "t_j0": 0.738, "t_j1": 0.793, "t_j2": 0.820, "t_lr_aug": 0.825, "t_lrj_aug": 0.862,
- "lr_plana_aug_par": 481, "lr_jer_aug_par": 392, "t_acc_j2": 0.820, "t_top5_j2": 0.980}
+ "lr_plana_aug_par": 481, "lr_jer_aug_par": 392, "t_acc_j2": 0.820, "t_top5_j2": 0.980,
+ "t_plano19": 0.783, "plano19_par": 241}
