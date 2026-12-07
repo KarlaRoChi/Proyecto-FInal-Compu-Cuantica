@@ -12,6 +12,9 @@ __pycache__/
 Proyecto_Razas/data/
 Otros/Proyecto_Semillas/data/
 
+# Archivos temporales que Office crea al abrir un documento
+~$*
+
 # Archivos auxiliares de LaTeX
 *.aux
 *.log

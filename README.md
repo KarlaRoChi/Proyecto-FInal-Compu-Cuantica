@@ -57,10 +57,12 @@ faltaban: la más importante es que el entrelazamiento solo es indispensable par
    (detalles en el [README del proyecto](Proyecto_Razas/README.md#reproducibilidad)).
 2. Ejecutar `Proyecto_Razas/Proyecto_Final_Razas_QML.ipynb`. La primera vez descarga el conjunto y extrae las
    características de la ResNet-50 en `Proyecto_Razas/data/` (no se versiona).
-3. Opcional: ejecutar `Proyecto_Razas/Anexo_C_mejoras_al_circuito.ipynb` (unos 15 minutos en CPU con 6 procesos) y
+3. Opcional: ejecutar `Proyecto_Razas/Anexo_A_dimension_ResNet50.ipynb` (unos 100 minutos en nuestra ejecución) y
+   `Proyecto_Razas/Anexo_B_numero_de_variables.ipynb` (unos 17 minutos con 6 procesos).
+4. Opcional: ejecutar `Proyecto_Razas/Anexo_C_mejoras_al_circuito.ipynb` (unos 15 minutos en CPU con 6 procesos) y
    `Proyecto_Razas/Anexo_D_kernel_y_pocos_datos.ipynb` (unos 25 minutos).
-4. Opcional: ejecutar `Proyecto_Razas/Anexo_E_hardware_real_IBM.ipynb` (unos 3 minutos; necesita `qiskit-ibm-runtime` y
+5. Opcional: ejecutar `Proyecto_Razas/Anexo_E_hardware_real_IBM.ipynb` (unos 3 minutos; necesita `qiskit-ibm-runtime` y
    `qiskit-aer`). No hace falta cuenta de IBM: usa las cuentas de la máquina guardadas en `Proyecto_Razas/ibm/`.
-5. Opcional: ejecutar `Proyecto_Razas/Anexo_F_comprobaciones.ipynb` (unos 3 minutos con los resultados guardados).
+6. Opcional: ejecutar `Proyecto_Razas/Anexo_F_comprobaciones.ipynb` (unos 3 minutos con los resultados guardados).
 
 Fotos: Oxford-IIIT Pet (Parkhi et al., 2012), licencia CC BY-SA 4.0.

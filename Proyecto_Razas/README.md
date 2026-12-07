@@ -76,18 +76,19 @@ más rápido: unos 2 s por época y menos de un minuto por modelo. Los tiempos d
 | MLP 64-32 | 4 133 | 0.813 | 0.811 |
 | Regresión logística (2 048 características) | 75 813 | 0.911 | 0.911 |
 
-Otros datos: top-5 de 0.908 (plano) y 0.947 (jerárquico). En la jerarquía, el 25.4 % de error total se reparte en
-1.7 % por especie equivocada y 23.7 % por raza equivocada dentro de la especie correcta.
+Otros datos: top-5 de 0.908 (plano) y 0.947 (jerárquico) en la pre-entrega, y 0.980 en el jerárquico final. En el
+jerárquico de la pre-entrega, el 25.4 % de error total se reparte en 1.7 % por especie equivocada y 23.7 % por raza
+equivocada dentro de la especie correcta; en el final, el 18.4 % se reparte en 1.1 % y 17.3 %.
 
 Ablaciones (una semilla, F1 en prueba): `L = 1` 0.088, `L = 2` 0.254, `L = 3` 0.433, `L = 5` 0.622, `L = 10` 0.706 (0.702 ± 0.007 con tres semillas);
 sin re-subida de datos con `L = 5`: 0.433; lectura con ⟨Z⟩ y matriz aprendida (Método B del Lab 7): 0.739.
-Con *shots* finitos: exacto 0.624, `S = 100` 0.427, `S = 500` 0.574, `S = 2000` 0.611, `S = 10 000` 0.623.
+Con *shots* finitos (*accuracy*): exacto 0.624, `S = 100` 0.427, `S = 500` 0.574, `S = 2000` 0.611, `S = 10 000` 0.623.
 
 ### Lectura honesta de los resultados
 
 - **No hay ventaja cuántica.** En la pre-entrega los modelos clásicos de entrada comparable (regresión logística, SVM, centroides) superaban al QNN; el jerárquico final empata con ellos, pero no con la regresión logística jerárquica. La mayor parte del trabajo ya la hace la ResNet.
 - **La jerarquía ayuda por sí misma.** Con un poco más de parámetros, el plano con `L = 10` (241) logra 0.702 ± 0.007 de F1 y el jerárquico (231), 0.738 ± 0.009.
-- **Ayuda más al circuito que al modelo clásico.** La regresión logística jerárquica sube de 0.822 a 0.849 frente a la plana; el QNN, 3.6 puntos frente al plano de tamaño parecido y 12 frente al plano de `L = 5`. Nuestra lectura: además de dar a cada etapa variables propias, la jerarquía alivia la lectura del circuito (37 clases en 64 estados base), igual que la lectura con ⟨Z⟩.
+- **En la pre-entrega ayudaba más al circuito que al modelo clásico.** La regresión logística jerárquica sube de 0.822 a 0.849 frente a la plana; el QNN, 3.6 puntos frente al plano de tamaño parecido y 12 frente al plano de `L = 5`. Nuestra lectura: además de dar a cada etapa variables propias, la jerarquía alivia la lectura del circuito (37 clases en 64 estados base), igual que la lectura con ⟨Z⟩.
 - **A igual tamaño, el QNN supera a un MLP entrenado igual:** el jerárquico frente al de 4 neuronas (0.738 contra 0.640) y el plano frente al de 2 neuronas (0.615 contra 0.261, aunque ese MLP es muy inestable).
 - Sin re-subida de datos el F1 baja de 0.622 a 0.433, pero el circuito con re-subida y `L = 3`, con los mismos 73 parámetros, da lo mismo. En el Anexo C lo separamos a igual número de parámetros: **sin re-subida y con más capas entrenables el circuito rinde más** (0.675 contra 0.620 con 121 parámetros en validación), y eso es lo que usa el modelo final.
 - **Después de la pre-entrega** el jerárquico llega a 0.820 de F1 con 234 parámetros. De los 8.2 puntos que gana, 5.5 vienen de la arquitectura (0.793 sin fotos volteadas) y 2.7 de entrenar con las fotos volteadas. Queda a la altura de la regresión logística plana (481 parámetros), pero la jerárquica clásica sigue 4 puntos arriba (0.862). Con el circuito nuevo la jerarquía pesa menos que antes: un plano sin re-subida de 241 parámetros llega a 0.783, contra 0.793 del jerárquico sin fotos volteadas, y a 0.797 contra 0.820 con ellas (Anexo F). Además, el circuito de la pre-entrega entrenado con fotos volteadas da 0.753: de la mejora, entre 5.5 y 6.7 puntos son del circuito. Las compuertas (ejes de rotación, $R_ZR_YR_Z$, CZ, CRZ, CRY) cambian poco a igual número de parámetros; sin compuertas de dos qubits, la lectura por estados base no funciona (0.17). No es una regla general: con lectura ⟨Z⟩ y matriz aprendida, el circuito sin CNOT rinde más que con CNOT (0.762 contra 0.735, Anexo F).
@@ -116,7 +117,7 @@ Con *shots* finitos: exacto 0.624, `S = 100` 0.427, `S = 500` 0.574, `S = 2000` 
 └── data/                            # Se genera solo (no se versiona)
     ├── oxford-iiit-pet/             # Fotos y anotaciones (descarga automática)
     ├── features.npz                 # Características de la ResNet-50 (2 048 por foto)
-    ├── features_flip.npz            # Las mismas características de las fotos volteadas (sección 13 y Anexo C)
+    ├── features_flip.npz            # Las mismas características de las fotos volteadas (sección 13 y Anexos C, E y F)
     └── features_anexoA.npz          # Vectores de 1 024, 2 048 y 4 096 del anexo A
 ```
 
@@ -127,7 +128,7 @@ Con *shots* finitos: exacto 0.624, `S = 100` 0.427, `S = 500` 0.574, `S = 2000` 
   validación, el QNN obtiene 0.362, **0.620** y 0.580 de F1 (tres semillas); 2 048 es el mejor y el más estable.
 - **Anexo B: ¿por qué 12 variables?** Con 6 qubits el circuito admite de 6 a 18 variables. Barrimos $d = 6, 8, \dots, 18$
   con tres semillas: el F1 sube hasta $d = 12$ (0.620) y luego se aplana; 12, 14 y 18 quedan empatados dentro del ruido.
-  Elegimos 12 por la regla de una desviación estándar (el menor $d$ empatado con el mejor), porque es el más estable
+  Elegimos 12 por la regla de un error estándar (el menor $d$ empatado con el mejor), porque es el más estable
   entre semillas (± 0.006), tiene menos parámetros y es el caso simétrico $d = 2n$.
 - **Anexo C: mejoras al circuito.** Teoría de cada pieza (rotación general $R_ZR_YR_Z$, los "bloques"
   de Pérez-Salinas, compuertas de entrelazamiento, re-subida y frecuencias de Fourier) y seis experimentos con tres
@@ -150,7 +151,8 @@ Con *shots* finitos: exacto 0.624, `S = 100` 0.427, `S = 500` 0.574, `S = 2000` 
   - **Exactitud:** 79.1 % exacto, 77.5 % solo con el muestreo, 73.6 % con ruido simulado (`FakeFez`) y **75.0 % en
     `ibm_marrakesh`**. La diferencia con el exacto no es concluyente con 148 fotos (prueba de signos, $p = 0.26$).
   - **Costo de la conectividad:** 36 y 45 CNOT se vuelven 87 y 129 CZ. El ruido se nota en las frecuencias (distancia
-    de variación total de 0.13 y 0.19 respecto al exacto), pero la raza con más cuentas casi no cambia.
+    de variación total de 0.13 y 0.19 respecto al exacto), pero la raza predicha coincide con la del simulador exacto
+    en 82 % de las fotos (92 % solo con el muestreo).
   - **Especie:** con un qubit, 142 de 148 aciertos, uno menos que el simulador.
   - **Mitigación de errores:** con desacoplamiento dinámico y *twirling*, en los mismos qubits, 71.6 % (106 de 148). No
     ayudó; frente a la corrida sin mitigación la diferencia no es concluyente ($p = 0.47$).
@@ -175,10 +177,11 @@ Con *shots* finitos: exacto 0.624, `S = 100` 0.427, `S = 500` 0.574, `S = 2000` 
   El Anexo E necesita además `pip install qiskit-ibm-runtime qiskit-aer`.
 - Ejecutar el cuaderno completo. Si no encuentra `data/`, descarga el conjunto y extrae las características
   (se hace una sola vez; unos 5 minutos en CPU, más unos 2 para las fotos volteadas). El resto del cuaderno corre en
-  unos 25 minutos en CPU; el Anexo C, en unos 15 con 6 procesos en paralelo, el Anexo D en unos 25 y los anexos E y F en
-  unos 3 cada uno (leen resultados guardados: el E no necesita cuenta de IBM y el F no vuelve a entrenar; si se borra
+  unos 25 minutos en CPU; el Anexo A tardó unos 100 en nuestra ejecución y el Anexo B unos 17 con 6 procesos en
+  paralelo; el Anexo C, en unos 15 con 6 procesos, el Anexo D en unos 25 y los anexos E y F en unos 3 cada uno (leen
+  resultados guardados: el E no necesita cuenta de IBM y el F no vuelve a entrenar; si se borra
   `anexo_f_resultados.json`, entrena de nuevo en unos 17 minutos).
-- La variable `MODO_RAPIDO` (al inicio del cuaderno) pone `True` para una corrida corta de prueba; el valor por
+- La variable `MODO_RAPIDO` (al inicio del cuaderno) se pone en `True` para una corrida corta de prueba; el valor por
   defecto `False` reproduce los resultados de este documento.
 - Semillas fijas: partición con `SEED` y semillas 0, 1 y 2 para el QNN.
 
