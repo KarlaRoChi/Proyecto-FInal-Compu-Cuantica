@@ -6,6 +6,7 @@ from pptx.util import Inches, Pt, Emu
 from pptx.chart.data import CategoryChartData
 from pptx.enum.chart import XL_CHART_TYPE, XL_LABEL_POSITION, XL_LEGEND_POSITION
 from pptx.dml.color import RGBColor
+from pptx.enum.text import PP_ALIGN
 
 DIR = os.path.dirname(os.path.abspath(__file__)).replace("\\", "/") + "/"
 N = json.load(open(DIR + "numeros_anexo_c.json", encoding="utf-8"))   # números del Anexo C
@@ -23,6 +24,8 @@ s14, s19 = S[13], S[18]
 T_CARD, T_STAT, T_CAP = s14.shapes[1]._element, s14.shapes[4]._element, s14.shapes[5]._element
 T_CIRC, T_NUM, T_ROW = s19.shapes[2]._element, s19.shapes[3]._element, s19.shapes[4]._element
 T_SLDNUM = s14.shapes[-1]._element
+TXBODY = "{http://schemas.openxmlformats.org/presentationml/2006/main}txBody"
+T_TIT = copy.deepcopy(next(ph for ph in S[2].placeholders if ph.placeholder_format.idx == 100)._element.find(TXBODY))   # título de una diapositiva de la pre-entrega
 L_CONT = next(l for l in prs.slide_layouts if l.name == "CONTENIDO")
 L_SEC = next(l for l in prs.slide_layouts if l.name == "SECCION")
 
@@ -67,7 +70,14 @@ def pon_texto(sh, partes, color=None, size=None):
 
 def titulo(s, texto):
     # El título de las plantillas es un marcador con idx 100 (python-pptx solo reconoce idx 0 como título)
-    next(ph for ph in s.placeholders if ph.placeholder_format.idx == 100).text = texto
+    ph = next(ph for ph in s.placeholders if ph.placeholder_format.idx == 100)
+    if s.slide_layout.name == "CONTENIDO":
+        # Se copia el cuerpo de texto de un título de la pre-entrega: así todos quedan a la misma altura y con la misma letra
+        ph._element.replace(ph._element.find(TXBODY), copy.deepcopy(T_TIT))
+        ph.text_frame.paragraphs[0].runs[0].text = texto
+    else:
+        ph.text = texto
+        ph.text_frame.paragraphs[0].alignment = PP_ALIGN.LEFT    # alineado con el subtítulo de la divisoria
 
 
 def diapositiva(texto, notas=None):
@@ -163,6 +173,16 @@ def cambia_notas(slide, viejo, nuevo):
     assert viejo in tf.text, viejo
     tf.text = tf.text.replace(viejo, nuevo)
 
+def cambia_texto(slide, viejo, nuevo, veces=1):
+    """Sustituye un texto dentro de las formas (también tablas) de una diapositiva heredada de la pre-entrega."""
+    ts = [t for t in slide._element.iter("{http://schemas.openxmlformats.org/drawingml/2006/main}t") if t.text and viejo in t.text]
+    assert len(ts) == veces, (viejo, len(ts))
+    for t in ts: t.text = t.text.replace(viejo, nuevo)
+
+cambia_texto(S[2], "Ejemplos por clase", "Ejemplos de entrenamiento por clase")
+cambia_texto(S[4], "supera el 90 %,", "supera el 90 %,")                   # espacio de no separación: el % no queda solo al inicio del renglón
+cambia_texto(S[7], "R_Y y R_Z", "RY y RZ", veces=2)
+
 cambia_notas(S[8], "así que todavía no separamos el efecto de la re-subida del número de parámetros.",
              "así que en la pre-entrega no separamos el efecto de la re-subida del número de parámetros. Lo hicimos después, a igual número de parámetros (Anexo C): re-subir el dato no ayuda.")
 cambia_notas(S[13], "pero con estos experimentos no la separamos del número de parámetros.",
@@ -221,8 +241,8 @@ grafica_barras(s, 0.6, 1.45, 6.6, 5.3, ["73 parámetros", "121 parámetros", "14
                 ("sin re-subida", [N["e4_sin73"], N["e4_sin121"], N["e4_sin145"], N["e5_gato9"], N["e5_perro9"]])],
                "F1 macro en validación, mismos parámetros", colores_serie=[GRIS, MORADO], leyenda=True)
 tarjeta_dato(s, 7.55, 1.45, 5.18, 1.6, f"{N['e1_base6']:.2f} → {N['e4_sin145']:.2f}", "circuito plano con 145 parámetros: sin re-subida y con más capas", MORADO)
-tarjeta_dato(s, 7.55, 3.3, 5.18, 1.6, f"{N['e4_fijas']:.2f}", "re-subida con las escalas α fijas: el peor caso; no es un tema de α", CORAL)
-tarjeta_dato(s, 7.55, 5.15, 5.18, 1.6, "la red", f"con los mismos 12 vectores y 145 parámetros, el circuito sube {(N['e4_sin145'] - N['e1_base6']) * 100:.0f} puntos: el límite estaba en el circuito", AZUL)
+tarjeta_dato(s, 7.55, 3.3, 5.18, 1.6, f"{N['e4_fijas']:.2f}", f"re-subida con las escalas α fijas (121 parámetros): peor que con α entrenables ({N['e1_base']:.2f}); no es un tema de α", CORAL)
+tarjeta_dato(s, 7.55, 5.15, 5.18, 1.6, "la red", f"con las mismas 12 variables y 145 parámetros, el circuito sube {(N['e4_sin145'] - N['e1_base6']) * 100:.0f} puntos: el límite estaba en el circuito", AZUL)
 
 # ---------------------------------------------------------------- 6) kernel cuántico (Anexo D)
 s = diapositiva("¿Y un kernel cuántico? Empata, no gana",
@@ -249,7 +269,7 @@ tarjeta_dato(s, 7.55, 5.15, 5.18, 1.6, f"{D['cota_caro_5']:.2f}", "la cota de Ca
 # ---------------------------------------------------------------- 8) modelo final
 s = diapositiva("Modelo final: la jerárquica clásica sigue arriba",
                 "Prueba, tres semillas. Jerárquico nuevo: especie con 1 qubit, razas sin re-subida con L = 9 y fotos de entrenamiento volteadas. 234 parámetros, contra 231 del de la pre-entrega. "
-                f"De la mejora, {(N['t_j1'] - N['t_j0']) * 100:.1f} puntos vienen de la arquitectura y {(N['t_j2'] - N['t_j1']) * 100:.1f} de las fotos volteadas (el de la pre-entrega nunca se entrenó con ellas). "
+                f"De la mejora, {(N['t_j1'] - N['t_j0']) * 100:.1f} puntos vienen de la arquitectura y {(N['t_j2'] - N['t_j1']) * 100:.1f} de las fotos volteadas (en esa cuenta, el de la pre-entrega se entrenó sin ellas). "
                 "Con las mismas reglas, la regresión logística también se entrena con las fotos volteadas. El par natural del QNN jerárquico es la regresión logística jerárquica, que usa las mismas variables por etapa: esa sigue arriba. "
                 f"Con el circuito nuevo la jerarquía pesa menos que en la pre-entrega: un plano sin re-subida de {N['plano19_par']} parámetros llega a {N['t_plano19']:.3f}, contra {N['t_j1']:.3f} del jerárquico sin fotos volteadas; con fotos volteadas, {F['plano19_v']:.3f} contra {F['nuevo_v']:.3f} (Anexo F). "
                 f"También en el Anexo F: el circuito de la pre-entrega con fotos volteadas da {F['pre_v']:.3f}, así que de la mejora al menos 5.5 puntos son del circuito; "
@@ -264,8 +284,8 @@ tarjeta_dato(s, 7.55, 5.15, 5.18, 1.6, "sin ventaja", f"cerca de la logística p
 
 # ---------------------------------------------------------------- 8b) máquina real de IBM (Anexo E)
 s = diapositiva(f"En una computadora cuántica real: {E['acc_hw']:.0%} de aciertos",
-                f"Anexo E. Mandamos el modelo final, sin volver a entrenarlo, a {E['maquina']} (IBM, procesador Heron r2 de 156 qubits): {E['fotos']} fotos de prueba, 4 por raza, elegidas con semilla fija, y {E['shots']} shots por circuito, sin mitigación de errores. "
-                f"Las cuatro barras son las mismas fotos. Acierta {E['aciertos_hw']} de {E['fotos']}; con ese tamaño de muestra el error estándar es de ±{E['error_estandar'] * 100:.1f} puntos y la diferencia con el simulador no es concluyente (prueba de signos, p = {E['p_signos']}). "
+                f"Anexo E. Mandamos el modelo final, sin ajustar nada con lo que sale de la máquina, a {E['maquina']} (IBM, procesador Heron r2 de 156 qubits): {E['fotos']} fotos de prueba, 4 por raza, elegidas con semilla fija, y {E['shots']} shots por circuito, sin mitigación de errores. "
+                f"Las cinco barras son las mismas fotos. Acierta {E['aciertos_hw']} de {E['fotos']}; con ese tamaño de muestra el error estándar es de ±{E['error_estandar'] * 100:.1f} puntos y la diferencia con el simulador no es concluyente (prueba de signos, p = {E['p_signos']}). "
                 f"La especie, con un qubit, casi no cambia ({E['esp_hw']:.3f} contra {E['esp_exacto']:.3f}); las razas de perro bajan de {E['perro_exacto']:.2f} a {E['perro_hw']:.2f} y las de gato quedan igual. "
                 f"El trabajo usó {E['segundos_de_maquina']} segundos de máquina. Los pesos enviados son un reentrenamiento del modelo final (0.814 de F1 en toda la prueba). "
                 f"Repetimos el trabajo con mitigación de errores (desacoplamiento dinámico y twirling) en los mismos qubits: {E['aciertos_mit']} de {E['fotos']}, {E['acc_mit']:.1%}. No ayudó; la diferencia con la corrida sin mitigación no es concluyente (p = {E['p_mit']}).")
